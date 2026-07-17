@@ -96,7 +96,7 @@ def main():
         data_en = json.load(fichier)['data']
 
     # On prépare les données pour le SQL (on extrait juste les colonnes qu'on veut)
-    liste_en = [(c["name"], c["type"], c["humanReadableCardType"], c["desc"], c.get("race"), c.get("atk"), c.get("def"), c.get("level"), c.get("attribute"), c.get("banlist_info", {}).get("ban_tcg", "Ok"), c["id"]) for c in data_en]
+    liste_en = [(c["name"], c["frameType"], c["humanReadableCardType"], c["desc"], c.get("race"), c.get("atk"), c.get("def"), c.get("level"), c.get("attribute"), c.get("banlist_info", {}).get("ban_tcg", "Ok"), c["id"]) for c in data_en]
     # On remplit la table SQL avec la liste qu'on a faite
     cursor.executemany("INSERT INTO table_en(nom_en, type, stype, description, race, atk, def, niv, attribut, limite, uid, langue) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)", liste_en)
 
@@ -104,7 +104,7 @@ def main():
     with open(df.RAW_DB_FR, 'r', encoding='utf-8') as fichier:
         data_fr = json.load(fichier)['data']
 
-    liste_fr = [(c["name"], c["type"], c["humanReadableCardType"], c["desc"], c.get("race"), c.get("atk"), c.get("def"), c.get("level"), c.get("attribute"), c.get("banlist_info", {}).get("ban_tcg", "Ok"), c["id"], c["name_en"]) for c in data_fr]
+    liste_fr = [(c["name"], c["frameType"], c["humanReadableCardType"], c["desc"], c.get("race"), c.get("atk"), c.get("def"), c.get("level"), c.get("attribute"), c.get("banlist_info", {}).get("ban_tcg", "Ok"), c["id"], c["name_en"]) for c in data_fr]
     cursor.executemany("INSERT INTO table_fr(nom_fr, type, stype, description, race, atk, def, niv, attribut, limite, uid, nom_en, langue) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)", liste_fr)
 
     # Merge des deux tables anglaise et française, avec compensation par la table anglaise pour les cartes
